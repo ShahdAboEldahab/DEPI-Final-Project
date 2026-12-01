@@ -1,0 +1,532 @@
+{
+  "info": {
+    "_postman_id": "2108787f-9a28-4009-94af-874b8cb32f21",
+    "name": "Automation Exercise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60188556",
+    "_collection_link": "https://go.postman.co/collection/60188556-2108787f-9a28-4009-94af-874b8cb32f21?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "TC-053",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "",
+              "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"responseCode is 200\", () => pm.expect(json.responseCode).to.eql(200));",
+              "pm.test(\"Products list is a non-empty array\", () =>",
+              "  pm.expect(json.products).to.be.an(\"array\").that.is.not.empty);",
+              "pm.test(\"Response time < 3000ms\", () =>",
+              "  pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/productsList",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "productsList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-054",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "",
+              "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"responseCode is 405\", () => pm.expect(json.responseCode).to.eql(405));",
+              "pm.test(\"Message is correct\", () =>",
+              "  pm.expect(json.message).to.eql(\"This request method is not supported.\"));",
+              "pm.test(\"Response time < 3000ms\", () =>",
+              "  pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/productsList",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "productsList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-055",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "",
+              "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"responseCode is 200\", () => pm.expect(json.responseCode).to.eql(200));",
+              "pm.test(\"Products array is not empty\", () =>",
+              "  pm.expect(json.products).to.be.an(\"array\").that.is.not.empty);",
+              "pm.test(\"Every product matches 'top' by name or category\", () =>",
+              "  json.products.forEach(p => {",
+              "    const text = (p.name + \" \" + p.category.category).toLowerCase();",
+              "    pm.expect(text).to.include(\"top\");",
+              "  }));",
+              "pm.test(\"Response time < 3000ms\", () =>",
+              "  pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "search_product",
+              "value": "top",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/searchProduct",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "searchProduct"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-056",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "",
+              "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"responseCode is 400\", () => pm.expect(json.responseCode).to.eql(400));",
+              "pm.test(\"Message mentions missing search_product\", () =>",
+              "  pm.expect(json.message).to.include(\"search_product parameter is missing\"));",
+              "pm.test(\"Response time < 3000ms\", () =>",
+              "  pm.expect(pm.response.responseTime).to.be.below(3000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/searchProduct",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "searchProduct"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-060",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.environment.set(\"email\", `qa_${Date.now()}@mailinator.com`);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.test(\"responseCode is 201\", () => pm.expect(json.responseCode).to.eql(201));",
+              "pm.test(\"Message is 'User created!'\", () => pm.expect(json.message).to.eql(\"User created!\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Carol Morgan",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "value": "Mrs",
+              "type": "text"
+            },
+            {
+              "key": "birth_date",
+              "value": "10",
+              "type": "text"
+            },
+            {
+              "key": "birth_month",
+              "value": "5",
+              "type": "text"
+            },
+            {
+              "key": "birth_year",
+              "value": "1995",
+              "type": "text"
+            },
+            {
+              "key": "firstname",
+              "value": "Carol",
+              "type": "text"
+            },
+            {
+              "key": "lastname",
+              "value": "Morgan",
+              "type": "text"
+            },
+            {
+              "key": "company",
+              "value": "Test Co",
+              "type": "text"
+            },
+            {
+              "key": "address1",
+              "value": "123 Test St",
+              "type": "text"
+            },
+            {
+              "key": "address2",
+              "value": "Apt 4",
+              "type": "text"
+            },
+            {
+              "key": "country",
+              "value": "Canada",
+              "type": "text"
+            },
+            {
+              "key": "zipcode",
+              "value": "12345",
+              "type": "text"
+            },
+            {
+              "key": "state",
+              "value": "Ontario",
+              "type": "text"
+            },
+            {
+              "key": "city",
+              "value": "Toronto",
+              "type": "text"
+            },
+            {
+              "key": "mobile_number",
+              "value": "1234567890",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/createAccount",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "createAccount"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-057",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"responseCode is 200\", () => pm.expect(json.responseCode).to.eql(200));",
+              "pm.test(\"Message is 'User exists!'\", () => pm.expect(json.message).to.eql(\"User exists!\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/verifyLogin",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-058",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"responseCode is 404\", () => pm.expect(json.responseCode).to.eql(404));",
+              "pm.test(\"Message is 'User not found!'\", () => pm.expect(json.message).to.eql(\"User not found!\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "nouser_xyz@mailinator.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "wrong123",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/verifyLogin",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-059",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"responseCode is 400\", () => pm.expect(json.responseCode).to.eql(400));",
+              "pm.test(\"Message mentions missing parameter\", () =>",
+              "  pm.expect(json.message).to.include(\"email or password parameter is missing\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/verifyLogin",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "verifyLogin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-061",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.test(\"HTTP status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"responseCode is 200\", () => pm.expect(json.responseCode).to.eql(200));",
+              "pm.test(\"Message is 'Account deleted!'\", () => pm.expect(json.message).to.eql(\"Account deleted!\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "email",
+              "value": "{{email}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://automationexercise.com/api/deleteAccount",
+          "protocol": "https",
+          "host": [
+            "automationexercise",
+            "com"
+          ],
+          "path": [
+            "api",
+            "deleteAccount"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
