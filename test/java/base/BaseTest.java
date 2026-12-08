@@ -2,6 +2,7 @@ package base;
 
 import pages.HomePage;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
@@ -22,7 +23,24 @@ public class BaseTest {
     }
     @BeforeMethod
     public void Home(){
-        driver.get("https://www.automationexercise.com/");
+        // This network intermittently fails DNS resolution (net::ERR_NAME_NOT_RESOLVED);
+        // retry so a transient blip doesn't fail the whole test class.
+        for (int attempt = 1; ; attempt++) {
+            try {
+                driver.get("https://www.automationexercise.com/");
+                return;
+            } catch (WebDriverException e) {
+                if (attempt >= 3 || !String.valueOf(e.getMessage()).contains("ERR_NAME_NOT_RESOLVED")) {
+                    throw e;
+                }
+                try {
+                    Thread.sleep(3000);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    throw e;
+                }
+            }
+        }
     }
     @AfterClass
     public void closeBrowser(){

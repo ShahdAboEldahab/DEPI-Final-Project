@@ -14,6 +14,7 @@ public class AccountCreatedPage {
     private By continueButton = By.cssSelector("a[data-qa='continue-button']");
     //methods
     public String getSuccessMessage(){
+        BrowserUtils.waitForElementPresent(driver, successMessage);
         return driver.findElement(successMessage).getText();
     }
     public HomePage clickOnContinueButton(){
