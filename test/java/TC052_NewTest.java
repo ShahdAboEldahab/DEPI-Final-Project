@@ -1,11 +1,11 @@
 package newtest;
 
-import base.BaseClass;
+import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.HomePage;
 
-public class TC052_NewTest extends BaseClass {
+public class TC052_NewTest extends BaseTest {
 
     @Test
     public void verifyNewsletterSubscription() {

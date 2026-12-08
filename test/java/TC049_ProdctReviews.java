@@ -1,6 +1,6 @@
 package productreviews;
 
-import base.BaseClass;
+import base.BaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.testng.Assert;
@@ -9,7 +9,7 @@ import pages.HomePage;
 import pages.ProductDetailsPage;
 import pages.ProductsPage;
 
-public class TC049_ProdctReviews extends BaseClass {
+public class TC049_ProdctReviews extends BaseTest {
     @Test
     public void verifyProductReviewSubmission() {
 

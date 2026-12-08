@@ -1,12 +1,12 @@
 package contactus;
 
-import base.BaseClass;
+import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.ContactUsPage;
 import pages.HomePage;
 
-public class TC046_ContantUs extends BaseClass {
+public class TC046_ContantUs extends BaseTest {
     @Test
     public void verifyContactUsFormSubmission() {
 
